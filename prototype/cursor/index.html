@@ -41,11 +41,18 @@ header p{margin:0;max-width:40em;opacity:.85}
 #c.A .ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%}
 #c.A.hot .ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(216,183,91,.14)}
 
-/* B · gold sun dot that opens into a ring */
-#c.B .dot{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(67,54,65,.18)}
-#c.B .ring{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--gold);opacity:0}
-#c.B.hot .dot{transform:scale(.5)}
-#c.B.hot .ring{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:1;background:rgba(216,183,91,.12)}
+/* B · a small sun: gold disc with turning rays; over a button it shines up */
+#c.B .sun{width:34px;height:34px;margin:-17px 0 0 -17px}
+#c.B .sun svg{width:100%;height:100%;display:block;overflow:visible}
+#c.B .rays{animation:t 14s linear infinite;transform-origin:0 0;transition:transform .45s var(--ease)}
+#c.B .ray{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;transition:stroke .3s}
+#c.B .halo{fill:none;stroke:rgba(67,54,65,.2);stroke-width:4;stroke-linecap:round}
+#c.B circle.halo{stroke-width:3}
+#c.B .disc{fill:var(--gold);transition:fill .3s}
+#c.B .glow{fill:rgba(216,183,91,.0);transition:fill .4s}
+#c.B.hot .sun{width:48px;height:48px;margin:-24px 0 0 -24px}
+#c.B.hot .glow{fill:rgba(216,183,91,.16)}
+#c.B.hot .rays{animation-duration:5s}
 
 /* C · sun and moon that meet over something clickable */
 #c.C .sun{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 2px rgba(67,54,65,.14)}
@@ -63,8 +70,10 @@ header p{margin:0;max-width:40em;opacity:.85}
 @keyframes t{to{transform:rotate(360deg)}}
 /* over a gold button the cursor turns fig, so it never disappears */
 #c.A.ongold .ring{border-color:var(--fig);background:rgba(67,54,65,.08)}
-#c.B.ongold .ring{border-color:var(--fig);background:rgba(67,54,65,.08)}
-#c.B.ongold .dot{background:var(--fig)}
+#c.B.ongold .ray{stroke:var(--fig)}
+#c.B.ongold .disc{fill:var(--fig)}
+#c.B.ongold .glow{fill:rgba(67,54,65,.1)}
+#c.B.ongold .halo{stroke:rgba(255,247,234,.35)}
 #c.C.ongold .sun{border-color:var(--fig);background:rgba(67,54,65,.08)}
 #c.C.ongold .moon circle{fill:#433641}
 #c.D.ongold .star path{stroke:var(--fig);fill:rgba(67,54,65,.18)}
@@ -86,7 +95,7 @@ header p{margin:0;max-width:40em;opacity:.85}
   </section>
   <section class="panel" data-v="B" data-native="no">
     <h2>B · The sun</h2>
-    <p class="sub">A small gold dot replaces the arrow. Over a button it opens into a ring. Clean and modern.</p>
+    <p class="sub">A small gold sun with turning rays replaces the arrow. Over a button it grows and shines, and the rays turn faster.</p>
     <div class="half l"><p>Slow mornings.</p><a class="btn" href="#">See the dates</a><a class="link" href="#">Read more</a></div>
     <div class="half d"><p>Long dinners.</p><a class="btn" href="#">Join the waitlist</a><a class="link" href="#">Read more</a></div>
   </section>
@@ -109,7 +118,7 @@ header p{margin:0;max-width:40em;opacity:.85}
   const c = document.getElementById('c');
   const parts = {
     A: '<div class="ring"></div>',
-    B: '<div class="ring"></div><div class="dot"></div>',
+    B: '<div class="sun"><svg viewBox="-16 -16 32 32"><circle class="glow" r="15"/><g class="rays"><path class="halo" d="M8.20 0.00L13.40 0.00M5.80 5.80L8.06 8.06M0.00 8.20L0.00 13.40M-5.80 5.80L-8.06 8.06M-8.20 0.00L-13.40 0.00M-5.80 -5.80L-8.06 -8.06M-0.00 -8.20L-0.00 -13.40M5.80 -5.80L8.06 -8.06"/><path class="ray" d="M8.20 0.00L13.40 0.00M5.80 5.80L8.06 8.06M0.00 8.20L0.00 13.40M-5.80 5.80L-8.06 8.06M-8.20 0.00L-13.40 0.00M-5.80 -5.80L-8.06 -8.06M-0.00 -8.20L-0.00 -13.40M5.80 -5.80L8.06 -8.06"/></g><circle class="halo" r="5"/><circle class="disc" r="5"/></svg></div>',
     C: '<div class="sun"></div><div class="moon"><svg viewBox="-10 -10 20 20"><mask id="m"><circle r="9" fill="#fff"/><circle cx="4.5" cy="-4" r="7.5" fill="#000"/></mask><circle r="9" fill="#D8B75B" mask="url(#m)"/></svg></div>',
     D: '<div class="star"><svg viewBox="-50 -50 100 100"><path d="M0-46L13.2-31.8H31.8V-13.2L46 0L31.8 13.2V31.8H13.2L0 46L-13.2 31.8H-31.8V13.2L-46 0L-31.8-13.2V-31.8H-13.2Z"/></svg></div>'
   };
