@@ -356,11 +356,20 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 @media(min-width:900px){#prog{display:block}}
 
 /* cursor, fine pointers only */
-#cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s;display:none}
-#cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(216,183,91,.14)}
-#cur span{position:absolute;inset:0;display:grid;place-items:center;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fig);opacity:0;transition:opacity .3s}
-#cur.lab{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--gold);border-color:var(--gold)}
-#cur.lab span{opacity:1}
+/* cursor: the native pointer stays; a dotted ring from the emblem circles it and fills when something can be clicked */
+#cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
+#cur.vis{opacity:1}
+#cur .ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform .45s var(--ease)}
+#cur .ring svg{width:100%;height:100%;overflow:visible;animation:turn 24s linear infinite}
+#cur .ring circle{fill:none}
+#cur .ring .d{stroke:#D8B75B;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7.2}
+#cur .ring .h{stroke:rgba(67,54,65,.16);stroke-width:3.5}
+#cur.hot .ring .h{stroke:rgba(67,54,65,0)}
+#cur .ring .f{fill:rgba(216,183,91,0);transition:fill .35s}
+#cur.hot .ring{transform:scale(1.45)}
+#cur.hot .ring .f{fill:rgba(216,183,91,.14)}
+#cur.down .ring{transform:scale(.8)}
+#cur.off .ring{transform:scale(0)}
 @media(pointer:fine){#cur{display:block}}
 
 @media (prefers-reduced-motion:reduce){
@@ -374,7 +383,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<div id="cur" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><div class="ring"><svg viewBox="0 0 44 44"><circle class="h" cx="22" cy="22" r="19"/><circle class="f" cx="22" cy="22" r="19"/><circle class="d" cx="22" cy="22" r="19"/></svg></div></div>
 <div id="prog" aria-hidden="true"><i></i></div>
 
 <!-- Loader: Radia's emblem. Sun (left) and moon (right) rise from behind the Atlas on their dotted paths and meet in the middle. -->
@@ -848,10 +857,26 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
     }));
   }
   if (matchMedia('(pointer: fine)').matches && !RM) {
-    const cur = $('#cur'), curT = cur.appendChild(document.createElement('span')); let mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
-    addEventListener('pointerover', e => { const l = e.target.closest('[data-cur]'), a = e.target.closest('a,button,summary,label'); cur.classList.toggle('big', !!(l || a)); cur.classList.toggle('lab', !!l); curT.textContent = l ? l.dataset.cur : ''; });
-    const loop = () => { cx = lerp(cx, mx, .2); cy = lerp(cy, my, .2); cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
+    const cur = $('#cur');
+    let mx = -100, my = -100, cx = -100, cy = -100, hotEl = null;
+    const TARGET = 'a,button,summary,label,[data-cur]';
+    const setHot = el => {
+      hotEl = el;
+      cur.classList.toggle('hot', !!el);
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY; cur.classList.add('vis');
+      const overField = !!e.target.closest('input,textarea,select');
+      cur.classList.toggle('off', overField);
+      const el = overField ? null : e.target.closest(TARGET);
+      if (el !== hotEl) setHot(el);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('vis'));
+    addEventListener('blur', () => cur.classList.remove('vis'));
+    addEventListener('pointerdown', () => cur.classList.add('down'));
+    addEventListener('pointerup', () => { cur.classList.remove('down'); });
+    const loop = () => { cx = lerp(cx, mx, .45); cy = lerp(cy, my, .45); cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; requestAnimationFrame(loop); };
     loop();
   }
 
