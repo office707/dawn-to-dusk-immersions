@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cursor options · Dawn to Dusk Immersions</title>
+<meta name="claude:search" content="Cursor options for the Dawn to Dusk Immersions website: four mouse cursor shapes in the brand colours to try side by side, on light and dark backgrounds, with a button and a link in each panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FFF7EA;--fig:#433641;--garnet:#7A1F3D;--gold:#D8B75B;--rose:#D79AA3;--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--fig);font:400 16px/1.6 Montserrat,system-ui,sans-serif}
+header{padding:48px 5vw 28px;max-width:1300px;margin:0 auto}
+h1{font:300 clamp(36px,5vw,64px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+header p{margin:0;max-width:40em;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:0 5vw 60px;max-width:1300px;margin:0 auto}
+.panel{border-radius:18px;overflow:hidden;border:1px solid rgba(67,54,65,.15);display:grid;grid-template-rows:auto 1fr 1fr}
+.panel h2{margin:0;padding:18px 20px 4px;font:400 28px/1.1 "Cormorant Garamond",Georgia,serif}
+.panel .sub{padding:0 20px 16px;font-size:14px;opacity:.8;min-height:3.2em}
+.half{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:20px}
+.half.l{background:var(--cream)}
+.half.d{background:var(--fig);color:var(--cream)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--fig);font:500 12px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.half a.link{color:inherit;font-size:15px}
+.half p{margin:0;font:300 24px/1.2 "Cormorant Garamond",Georgia,serif}
+.tag{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--garnet);color:var(--cream);font:500 11px/1.4 Montserrat,sans-serif;letter-spacing:.08em;vertical-align:middle}
+.touch{display:none;margin:0 5vw 30px;padding:14px 18px;border-radius:12px;background:var(--garnet);color:var(--cream)}
+@media(pointer:coarse){.touch{display:block}}
+
+/* hide the native pointer only where a variant asks for it */
+.panel[data-native="no"],.panel[data-native="no"] *{cursor:none}
+
+#c{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0;transition:opacity .25s}
+#c.vis{opacity:1}
+#c>*{position:absolute;transition:all .45s var(--ease)}
+
+/* A · the ring from draft 6 */
+#c.A .ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%}
+#c.A.hot .ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(216,183,91,.14)}
+
+/* B · gold sun dot that opens into a ring */
+#c.B .dot{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(67,54,65,.18)}
+#c.B .ring{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--gold);opacity:0}
+#c.B.hot .dot{transform:scale(.5)}
+#c.B.hot .ring{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:1;background:rgba(216,183,91,.12)}
+
+/* C · sun and moon that meet over something clickable */
+#c.C .sun{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 2px rgba(67,54,65,.14)}
+#c.C .moon{width:16px;height:16px;margin:-8px 0 0 10px;opacity:0;transform:translateX(18px)}
+#c.C .moon svg{width:100%;height:100%;display:block}
+#c.C.hot .sun{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(216,183,91,.14)}
+#c.C.hot .moon{opacity:1;margin:-8px 0 0 -8px;transform:none}
+
+/* D · eight-point star, like zellige */
+#c.D .star{width:30px;height:30px;margin:-15px 0 0 -15px}
+#c.D .star svg{width:100%;height:100%;display:block;overflow:visible;animation:t 18s linear infinite}
+#c.D .star path{fill:rgba(216,183,91,0);stroke:var(--gold);stroke-width:5;transition:fill .4s;paint-order:stroke}
+#c.D.hot .star{width:56px;height:56px;margin:-28px 0 0 -28px}
+#c.D.hot .star path{fill:rgba(216,183,91,.35)}
+@keyframes t{to{transform:rotate(360deg)}}
+/* over a gold button the cursor turns fig, so it never disappears */
+#c.A.ongold .ring{border-color:var(--fig);background:rgba(67,54,65,.08)}
+#c.B.ongold .ring{border-color:var(--fig);background:rgba(67,54,65,.08)}
+#c.B.ongold .dot{background:var(--fig)}
+#c.C.ongold .sun{border-color:var(--fig);background:rgba(67,54,65,.08)}
+#c.C.ongold .moon circle{fill:#433641}
+#c.D.ongold .star path{stroke:var(--fig);fill:rgba(67,54,65,.18)}
+#c.down>*{scale:.85}
+</style>
+</head>
+<body>
+<header>
+  <h1>Which cursor feels right?</h1>
+  <p>Move the mouse into each panel, over the light and the dark half, and over the button and the link. Every option uses only the brand colours.</p>
+</header>
+<p class="touch">This page needs a computer with a mouse: phones and tablets have no cursor.</p>
+<main class="grid">
+  <section class="panel" data-v="A" data-native="yes">
+    <h2>A · The ring <span class="tag">draft 6</span></h2>
+    <p class="sub">A thin gold circle that floats softly after the arrow and grows over buttons.</p>
+    <div class="half l"><p>Slow mornings.</p><a class="btn" href="#">See the dates</a><a class="link" href="#">Read more</a></div>
+    <div class="half d"><p>Long dinners.</p><a class="btn" href="#">Join the waitlist</a><a class="link" href="#">Read more</a></div>
+  </section>
+  <section class="panel" data-v="B" data-native="no">
+    <h2>B · The sun</h2>
+    <p class="sub">A small gold dot replaces the arrow. Over a button it opens into a ring. Clean and modern.</p>
+    <div class="half l"><p>Slow mornings.</p><a class="btn" href="#">See the dates</a><a class="link" href="#">Read more</a></div>
+    <div class="half d"><p>Long dinners.</p><a class="btn" href="#">Join the waitlist</a><a class="link" href="#">Read more</a></div>
+  </section>
+  <section class="panel" data-v="C" data-native="no">
+    <h2>C · Sun meets moon</h2>
+    <p class="sub">A small sun ring. Over a button the moon slides in and they meet in the middle, like the logo.</p>
+    <div class="half l"><p>Slow mornings.</p><a class="btn" href="#">See the dates</a><a class="link" href="#">Read more</a></div>
+    <div class="half d"><p>Long dinners.</p><a class="btn" href="#">Join the waitlist</a><a class="link" href="#">Read more</a></div>
+  </section>
+  <section class="panel" data-v="D" data-native="no">
+    <h2>D · The star</h2>
+    <p class="sub">A small eight-point star from Moroccan tiles, turning slowly. Over a button it grows and fills with gold.</p>
+    <div class="half l"><p>Slow mornings.</p><a class="btn" href="#">See the dates</a><a class="link" href="#">Read more</a></div>
+    <div class="half d"><p>Long dinners.</p><a class="btn" href="#">Join the waitlist</a><a class="link" href="#">Read more</a></div>
+  </section>
+</main>
+<div id="c" aria-hidden="true"></div>
+<script>
+{
+  const c = document.getElementById('c');
+  const parts = {
+    A: '<div class="ring"></div>',
+    B: '<div class="ring"></div><div class="dot"></div>',
+    C: '<div class="sun"></div><div class="moon"><svg viewBox="-10 -10 20 20"><mask id="m"><circle r="9" fill="#fff"/><circle cx="4.5" cy="-4" r="7.5" fill="#000"/></mask><circle r="9" fill="#D8B75B" mask="url(#m)"/></svg></div>',
+    D: '<div class="star"><svg viewBox="-50 -50 100 100"><path d="M0-46L13.2-31.8H31.8V-13.2L46 0L31.8 13.2V31.8H13.2L0 46L-13.2 31.8H-31.8V13.2L-46 0L-31.8-13.2V-31.8H-13.2Z"/></svg></div>'
+  };
+  let v = '', mx = -99, my = -99, x = -99, y = -99;
+  const lag = { A: .18, B: 1, C: .5, D: .5 };
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    const p = e.target.closest('.panel'), nv = p ? p.dataset.v : '';
+    if (nv !== v) { v = nv; c.className = v; c.innerHTML = v ? parts[v] : ''; x = mx; y = my; }
+    c.classList.toggle('vis', !!v);
+    c.classList.toggle('hot', !!e.target.closest('a,button'));
+    c.classList.toggle('ongold', !!e.target.closest('.btn'));
+  }, { passive: true });
+  addEventListener('pointerdown', () => c.classList.add('down'));
+  addEventListener('pointerup', () => c.classList.remove('down'));
+  document.addEventListener('pointerleave', () => c.classList.remove('vis'));
+  const loop = () => { const k = lag[v] || 1; x += (mx - x) * k; y += (my - y) * k; c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
