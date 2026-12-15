@@ -357,19 +357,28 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 
 /* cursor, fine pointers only */
 /* cursor: the native pointer stays; a dotted ring from the emblem circles it and fills when something can be clicked */
+/* cursor: a small sun replaces the pointer; over anything clickable it grows and shines */
 #cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
 #cur.vis{opacity:1}
-#cur .ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform .45s var(--ease)}
-#cur .ring svg{width:100%;height:100%;overflow:visible;animation:turn 24s linear infinite}
-#cur .ring circle{fill:none}
-#cur .ring .d{stroke:#D8B75B;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7.2}
-#cur .ring .h{stroke:rgba(67,54,65,.16);stroke-width:3.5}
-#cur.hot .ring .h{stroke:rgba(67,54,65,0)}
-#cur .ring .f{fill:rgba(216,183,91,0);transition:fill .35s}
-#cur.hot .ring{transform:scale(1.45)}
-#cur.hot .ring .f{fill:rgba(216,183,91,.14)}
-#cur.down .ring{transform:scale(.8)}
-#cur.off .ring{transform:scale(0)}
+html.suncur,html.suncur *{cursor:none!important}
+html.suncur input,html.suncur textarea,html.suncur select{cursor:text!important}
+#cur .sun{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),transform .3s var(--ease)}
+#cur .sun svg{width:100%;height:100%;display:block;overflow:visible}
+#cur .rays{animation:turn 14s linear infinite;transform-origin:0 0}
+#cur .ray{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;transition:stroke .3s}
+#cur .halo{fill:none;stroke:rgba(67,54,65,.2);stroke-width:4;stroke-linecap:round;transition:stroke .3s}
+#cur circle.halo{stroke-width:3}
+#cur .disc{fill:var(--gold);transition:fill .3s}
+#cur .glow{fill:rgba(216,183,91,0);transition:fill .4s}
+#cur.hot .sun{width:48px;height:48px;margin:-24px 0 0 -24px}
+#cur.hot .glow{fill:rgba(216,183,91,.16)}
+#cur.hot .rays{animation-duration:5s}
+#cur.ongold .ray{stroke:var(--fig)}
+#cur.ongold .disc{fill:var(--fig)}
+#cur.ongold .glow{fill:rgba(67,54,65,.1)}
+#cur.ongold .halo{stroke:rgba(255,247,234,.35)}
+#cur.down .sun{transform:scale(.8)}
+#cur.off .sun{transform:scale(0)}
 @media(pointer:fine){#cur{display:block}}
 
 @media (prefers-reduced-motion:reduce){
@@ -383,7 +392,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<div id="cur" aria-hidden="true"><div class="ring"><svg viewBox="0 0 44 44"><circle class="h" cx="22" cy="22" r="19"/><circle class="f" cx="22" cy="22" r="19"/><circle class="d" cx="22" cy="22" r="19"/></svg></div></div>
+<div id="cur" aria-hidden="true"><div class="sun"><svg viewBox="-16 -16 32 32"><circle class="glow" r="15"/><g class="rays"><path class="halo" d="M8.20 0.00L13.40 0.00M5.80 5.80L8.06 8.06M0.00 8.20L0.00 13.40M-5.80 5.80L-8.06 8.06M-8.20 0.00L-13.40 0.00M-5.80 -5.80L-8.06 -8.06M-0.00 -8.20L-0.00 -13.40M5.80 -5.80L8.06 -8.06"/><path class="ray" d="M8.20 0.00L13.40 0.00M5.80 5.80L8.06 8.06M0.00 8.20L0.00 13.40M-5.80 5.80L-8.06 8.06M-8.20 0.00L-13.40 0.00M-5.80 -5.80L-8.06 -8.06M-0.00 -8.20L-0.00 -13.40M5.80 -5.80L8.06 -8.06"/></g><circle class="halo" r="5"/><circle class="disc" r="5"/></svg></div></div>
 <div id="prog" aria-hidden="true"><i></i></div>
 
 <!-- Loader: Radia's emblem. Sun (left) and moon (right) rise from behind the Atlas on their dotted paths and meet in the middle. -->
@@ -858,11 +867,13 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
   }
   if (matchMedia('(pointer: fine)').matches && !RM) {
     const cur = $('#cur');
-    let mx = -100, my = -100, cx = -100, cy = -100, hotEl = null;
-    const TARGET = 'a,button,summary,label,[data-cur]';
+    let mx = -100, my = -100, hotEl = null;
+    document.documentElement.classList.add('suncur');
+    const TARGET = 'a,button,summary,label,[data-cur],#loader';
     const setHot = el => {
       hotEl = el;
       cur.classList.toggle('hot', !!el);
+      cur.classList.toggle('ongold', !!(el && el.closest('.btn,.bar .go')));
     };
     addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
@@ -875,8 +886,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
     document.addEventListener('pointerleave', () => cur.classList.remove('vis'));
     addEventListener('blur', () => cur.classList.remove('vis'));
     addEventListener('pointerdown', () => cur.classList.add('down'));
-    addEventListener('pointerup', () => { cur.classList.remove('down'); });
-    const loop = () => { cx = lerp(cx, mx, .45); cy = lerp(cy, my, .45); cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; requestAnimationFrame(loop); };
+    addEventListener('pointerup', () => cur.classList.remove('down'));
+    const loop = () => { cur.style.transform = `translate3d(${mx}px,${my}px,0)`; requestAnimationFrame(loop); };
     loop();
   }
 
