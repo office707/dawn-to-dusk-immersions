@@ -204,8 +204,8 @@ header .cta{justify-self:end;font:500 11px var(--sans);letter-spacing:.3em;text-
 #day .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 #day .top h2{font-size:clamp(30px,4.6vw,56px)}
 #day .mid{display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;position:relative}
-#sky{width:min(100%,980px);height:auto;overflow:visible;margin-bottom:-8px}
-#clock{font:300 clamp(84px,19vw,230px)/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+#sky{width:min(100%,980px,max(280px,calc((80svh - 420px) * 2.08)));height:auto;overflow:visible;margin-bottom:-8px}
+#clock{font:300 clamp(72px,min(16vw,17svh),190px)/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
 #act{font:italic 400 clamp(26px,4vw,44px)/1.1 var(--serif);margin-top:10px}
 #desc{font-size:clamp(15px,1.6vw,17px);max-width:30em;margin-top:12px;opacity:.85;min-height:3.3em}
 .swap{transition:opacity .35s ease,transform .35s ease}
@@ -494,8 +494,8 @@ html.suncur input,html.suncur textarea,html.suncur select{cursor:text!important}
   <div class="stick" id="dayS">
     <div class="top"><p class="eye">A day in the riad</p><p class="eye" id="phase">Dawn</p></div>
     <div class="mid">
-      <svg id="sky" viewBox="0 0 1000 330" aria-hidden="true">
-        <path id="arcP" d="M70 300A430 430 0 0 1 930 300" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <svg id="sky" viewBox="0 -150 1000 480" aria-hidden="true">
+        <path id="arcP" d="M70 300A430 430 0 0 1 930 300" fill="none" stroke="currentColor" stroke-opacity=".75" stroke-width="3" stroke-dasharray=".1 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         <path d="M0 300H1000" stroke="currentColor" stroke-opacity=".4"/>
         <path d="M150 300L230 250L280 276L360 222L440 270L500 236L560 268L650 226L730 272L800 250L860 300Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".5" stroke-linejoin="round"/>
         <g id="sunG"><circle r="44" fill="#FFF7EA" fill-opacity=".25"/><circle r="24" fill="#FFF7EA"/></g>
