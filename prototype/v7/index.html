@@ -208,6 +208,14 @@ header .cta{justify-self:end;font:500 11px var(--sans);letter-spacing:.3em;text-
 #clock{font:300 clamp(72px,min(16vw,17svh),190px)/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
 #act{font:italic 400 clamp(26px,4vw,44px)/1.1 var(--serif);margin-top:10px}
 #desc{font-size:clamp(15px,1.6vw,17px);max-width:30em;margin-top:12px;opacity:.85;min-height:3.3em}
+@media(max-width:899px){#sky{width:min(100%,max(280px,calc((100svh - 460px) * 2.08)))}}
+@media(min-width:900px) and (min-aspect-ratio:5/4){
+  #day .mid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;justify-items:start;text-align:left;column-gap:clamp(30px,4vw,70px)}
+  #sky{grid-row:1/4;justify-self:center;width:min(100%,1100px,max(320px,calc((100svh - 330px) * 2.08)));margin:0}
+  #clock{align-self:end;font-size:clamp(84px,min(9vw,19svh),200px)}
+  #act{margin-top:6px}
+  #desc{align-self:start;max-width:24em}
+}
 .swap{transition:opacity .35s ease,transform .35s ease}
 .swap.out{opacity:0;transform:translateY(8px)}
 #ticks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
